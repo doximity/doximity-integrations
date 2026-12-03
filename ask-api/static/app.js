@@ -415,8 +415,6 @@ function renderArtifact(container, artifact) {
     renderDrugInteraction(card, data);
   } else if (artifact.type === "dose_check") {
     renderDoseCheck(card, data);
-  } else if (artifact.type === "drug_pill_images") {
-    renderPillImages(card, data);
   } else if (artifact.type === "generated_image") {
     card.classList.add("generated-image");
     const img = document.createElement("img");
@@ -556,21 +554,6 @@ function renderDoseCheck(card, data) {
     list.appendChild(item);
   }
   card.appendChild(list);
-}
-
-function renderPillImages(card, data) {
-  const route = data.route ? ` (${data.route})` : "";
-  artifactTitle(card, `Pill images — ${data.drug?.name || "unknown"}${route}`);
-  const strip = document.createElement("div");
-  strip.className = "pill-images";
-  for (const url of data.images || []) {
-    const img = document.createElement("img");
-    img.src = url;
-    img.alt = `Pill image for ${data.drug?.name || "drug"}`;
-    img.loading = "lazy";
-    strip.appendChild(img);
-  }
-  card.appendChild(strip);
 }
 
 function renderArtifactSources(card, sources) {

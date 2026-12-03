@@ -274,12 +274,6 @@ details.reasoning-details summary {
   background: #7f0000;
 }
 
-.pill-images {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 /* Dose check artifact */
 .dose-check-list {
   list-style: none;
@@ -329,13 +323,6 @@ details.reasoning-details summary {
 
 .dose-check-ref a::before {
   content: "↪ ";
-}
-
-.pill-images img {
-  height: 64px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: #fff;
 }
 
 .generated-image img {

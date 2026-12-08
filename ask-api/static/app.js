@@ -415,6 +415,8 @@ function renderArtifact(container, artifact) {
     renderDrugInteraction(card, data);
   } else if (artifact.type === "dose_check") {
     renderDoseCheck(card, data);
+  } else if (artifact.type === "drug_monograph") {
+    renderDrugMonograph(card, data);
   } else if (artifact.type === "generated_image") {
     card.classList.add("generated-image");
     const img = document.createElement("img");
@@ -554,6 +556,25 @@ function renderDoseCheck(card, data) {
     list.appendChild(item);
   }
   card.appendChild(list);
+}
+
+// One card per drug the answer cited: links into the drug's Doximity
+// monograph page ("Learn more" affordance). Deliberately not rendered:
+// data.sources names every retrieved chunk of the monograph (retrieval
+// noise, not user-facing), and data.section_id is an internal anchor hint.
+function renderDrugMonograph(card, data) {
+  const name = data.drug?.name || "unknown";
+  artifactTitle(card, `Drug monograph — ${name}`);
+
+  if (data.url) {
+    const link = document.createElement("a");
+    link.className = "artifact-link";
+    link.href = data.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = `Learn more about ${name} on Doximity`;
+    card.appendChild(link);
+  }
 }
 
 function renderArtifactSources(card, sources) {

@@ -331,6 +331,18 @@ details.reasoning-details summary {
   border: 1px solid var(--border);
 }
 
+/* Drug monograph link-back artifact */
+.artifact-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.artifact-link:hover {
+  text-decoration: underline;
+}
+
 .assistant-footer {
   margin-top: 12px;
 }

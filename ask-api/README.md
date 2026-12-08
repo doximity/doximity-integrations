@@ -7,7 +7,7 @@ This is an example Python application that shows how to build a chat app using t
 - **OAuth 2.0 Client Credentials flow** — the OpenID Connect discovery document is fetched dynamically to find the token endpoint, the bearer token is cached until shortly before expiry, and a 401 triggers minting a fresh token and retrying once (exactly as the Ask API docs describe).
 - **Streaming answers** — the backend proxies the Ask API's server-sent-events stream straight through to the browser.
 - **Multi-turn conversations** — follow-up questions work because the browser replays the full message history (OpenAI chat format) with every request. The backend keeps **no conversation state**; it is a pure proxy.
-- **Rich rendering of the response** — reasoning narration (shown as collapsible "Research notes" while the answer streams), the markdown answer with inline numbered citations, a source bibliography, and artifact cards (drug dose tables, interaction warnings with severity badges, dose-check verdicts, generated images).
+- **Rich rendering of the response** — reasoning narration (shown as collapsible "Research notes" while the answer streams), the markdown answer with inline numbered citations, a source bibliography, and artifact cards (drug dose tables, interaction warnings with severity badges, dose-check verdicts, generated images, and "Learn more on Doximity" links for the drugs the answer cites).
 
 ## Layout
 
